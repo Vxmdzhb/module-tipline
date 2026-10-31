@@ -11,6 +11,7 @@ use AstrX\Http\Response;
 use AstrX\I18n\Translator;
 use AstrX\Result\DiagnosticsCollector;
 use AstrX\Result\Result;
+use AstrX\Routing\UrlGenerator;
 use AstrX\Session\FlashBag;
 use AstrX\Session\PrgHandler;
 use AstrX\Template\TemplateVars;
@@ -50,6 +51,7 @@ final class TiplineController extends AbstractController
         private readonly CaptchaService         $captcha,
         private readonly Config                 $config,
         private readonly TiplineRepository      $repo,
+        private readonly UrlGenerator           $urlGen,
     ) {
         parent::__construct($collector);
     }
@@ -138,7 +140,6 @@ final class TiplineController extends AbstractController
     {
         $show = $this->captchaEnabled();
         $this->ctx->set('show_captcha',      $show);
-        $this->ctx->set('has_captcha_frame', false);
         $cid = ''; $cimg = '';
         if ($show) {
             $gen = $this->captcha->generate();
@@ -151,6 +152,7 @@ final class TiplineController extends AbstractController
         }
         $this->ctx->set('captcha_id',    $cid);
         $this->ctx->set('captcha_image', $cimg);
+        $this->captcha->presentReload($this->ctx, $this->urlGen, $this->t, $cid);
         $this->ctx->set('captcha_label', $this->t->t('tipline.captcha'));
     }
 
