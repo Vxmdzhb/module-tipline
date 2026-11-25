@@ -7,6 +7,7 @@ use AstrX\Captcha\CaptchaService;
 use AstrX\Config\Config;
 use AstrX\Csrf\CsrfHandler;
 use AstrX\Http\Request;
+use AstrX\Page\Page;
 use AstrX\Http\Response;
 use AstrX\I18n\Translator;
 use AstrX\Result\DiagnosticsCollector;
@@ -42,6 +43,7 @@ final class TiplineController extends AbstractController
     public function __construct(
         DiagnosticsCollector                    $collector,
         private readonly TemplateVars $ctx,
+        private readonly Page                   $page,
         private readonly Request                $request,
         private readonly PDO                    $pdo,
         private readonly Translator             $t,
@@ -69,7 +71,7 @@ final class TiplineController extends AbstractController
             return $this->ok();
         }
 
-        $selfUrl  = $this->request->uri()->path();
+        $selfUrl  = $this->urlGen->toPage($this->page->resolvedUrlId($this->t));
         $prgToken = $this->request->query()->get($this->prg->tokenQueryKey());
         if (is_string($prgToken) && $prgToken !== '') {
             $this->processPost($this->prg->pull($prgToken) ?? [], $pubkey);
