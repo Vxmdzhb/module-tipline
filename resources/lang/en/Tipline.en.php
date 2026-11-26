@@ -11,7 +11,6 @@ return [
     'tipline.message'     => 'Your message',
     'tipline.send'        => 'Send securely',
     'tipline.captcha'     => 'Type the characters shown',
-    'tipline.bad_captcha' => 'The captcha did not match. Please try again.',
     'tipline.empty'       => 'The message was empty.',
     'tipline.failed'      => 'The tip could not be sealed. Please try again later.',
     'tipline.sent'        => 'Your message was sealed and delivered. Thank you.',

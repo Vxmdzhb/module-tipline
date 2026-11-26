@@ -108,7 +108,6 @@ final class TiplineController extends AbstractController
             );
             if (!$captcha->isOk()) {
                 $captcha->drainTo($this->collector);
-                $this->flash->set('error', $this->t->t('tipline.bad_captcha'));
                 return;
             }
         }
