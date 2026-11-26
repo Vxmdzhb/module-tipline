@@ -13,6 +13,7 @@ return [
     'admin.tipline.hint_decrypt'=> 'Per leggere le segnalazioni, esporta il testo cifrato ed esegui: php tools/tipline.php decrypt <file-chiave-segreta>. Non incollare mai la chiave segreta in un modulo web.',
     'admin.tipline.save'        => 'Salva chiave pubblica',
     'admin.tipline.saved'       => 'Chiave pubblica della linea salvata.',
+    'admin.tipline.save_failed' => 'Impossibile salvare la chiave pubblica. Controlla la connessione al database e riprova.',
     'admin.tipline.bad_pubkey'  => 'La chiave pubblica deve essere in base64 di una chiave sealed-box di 32 byte.',
     'admin.tipline.queue'       => 'Segnalazioni sigillate',
     'admin.tipline.time'        => 'Ricevuta',

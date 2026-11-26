@@ -14,7 +14,7 @@
     <input type="hidden" name="action" value="save_pubkey">
     <p>
         <label for="pubkey">{{label_pubkey}}:</label><br>
-        <input type="text" name="pubkey" id="pubkey" class="input" value="{{pubkey}}">
+        <textarea name="pubkey" id="pubkey" class="input" rows="2" cols="64" spellcheck="false" autocomplete="off">{{pubkey}}</textarea>
     </p>
     {{#pubkey_bad}}<p class="warning">{{pubkey_bad_msg}}</p>{{/pubkey_bad}}
     <p><small>{{hint_keygen}}</small></p>

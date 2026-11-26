@@ -123,7 +123,10 @@ final class AdminTiplineController extends AbstractController
                     $this->flash->set('error', $this->t->t('admin.tipline.bad_pubkey'));
                     return;
                 }
-                $this->put('tipline_pubkey', $pubkey);
+                if (!$this->put('tipline_pubkey', $pubkey)) {
+                    $this->flash->set('error', $this->t->t('admin.tipline.save_failed'));
+                    return;
+                }
                 $this->flash->set('success', $this->t->t('admin.tipline.saved'));
                 $this->audit->log('tipline.pubkey', 'tipline')->drainTo($this->collector);
                 return;
@@ -158,16 +161,16 @@ final class AdminTiplineController extends AbstractController
         }
     }
 
-    private function put(string $key, string $value): void
+    private function put(string $key, string $value): bool
     {
         try {
             $stmt = $this->pdo->prepare(
                 'INSERT INTO `site_config` (`key`, `value`) VALUES (:k, :v)
                  ON DUPLICATE KEY UPDATE `value` = :v2'
             );
-            $stmt->execute([':k' => $key, ':v' => $value, ':v2' => $value]);
+            return $stmt->execute([':k' => $key, ':v' => $value, ':v2' => $value]);
         } catch (\PDOException) {
-            // Non-fatal.
+            return false;
         }
     }
 }

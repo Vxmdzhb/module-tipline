@@ -13,6 +13,7 @@ return [
     'admin.tipline.hint_decrypt'=> 'To read tips, export the ciphertext and run: php tools/tipline.php decrypt <secret-key-file>. Do not paste your secret key into any web form.',
     'admin.tipline.save'        => 'Save public key',
     'admin.tipline.saved'       => 'Tip-line public key saved.',
+    'admin.tipline.save_failed' => 'The public key could not be saved. Check the database connection and try again.',
     'admin.tipline.bad_pubkey'  => 'The public key must be base64 of a 32-byte sealed-box key.',
     'admin.tipline.queue'       => 'Sealed tips',
     'admin.tipline.time'        => 'Received',
