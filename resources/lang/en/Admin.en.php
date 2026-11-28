@@ -26,4 +26,5 @@ return [
 
     // Retention target (Retention\RetentionSource)
     'admin.retention.label.tipline' => 'Sealed tips',
+    'admin.tipline.actions' => 'Actions',
 ];

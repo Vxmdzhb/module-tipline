@@ -59,20 +59,6 @@ final class TiplineRepository
         }
     }
 
-    public function count(): int
-    {
-        try {
-            $stmt = $this->pdo->query('SELECT COUNT(*) FROM `tipline`');
-            if ($stmt === false) {
-                return 0;
-            }
-            $n = $stmt->fetchColumn();
-            return is_numeric($n) ? (int) $n : 0;
-        } catch (\PDOException) {
-            return 0;
-        }
-    }
-
     /** Delete one tip by id. */
     public function delete(int $id): bool
     {

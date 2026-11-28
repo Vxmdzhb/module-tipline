@@ -26,4 +26,5 @@ return [
 
     // Voce della conservazione dati
     'admin.retention.label.tipline' => 'Segnalazioni sigillate',
+    'admin.tipline.actions' => 'Azioni',
 ];

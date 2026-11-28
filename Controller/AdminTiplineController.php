@@ -93,6 +93,7 @@ final class AdminTiplineController extends AbstractController
         $this->ctx->set('btn_purge',      $this->t->t('admin.tipline.purge'));
         $this->ctx->set('queue_heading',  $this->t->t('admin.tipline.queue'));
         $this->ctx->set('label_time',     $this->t->t('admin.tipline.time'));
+        $this->ctx->set('label_actions',  $this->t->t('admin.tipline.actions'));
         $this->ctx->set('label_sealed',   $this->t->t('admin.tipline.sealed'));
         $this->ctx->set('none_yet',       $this->t->t('admin.tipline.none'));
         $this->ctx->set('pubkey',         $pubkey);
