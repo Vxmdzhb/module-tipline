@@ -14,7 +14,7 @@
     <input type="hidden" name="action" value="save_pubkey">
     <p>
         <label for="pubkey">{{label_pubkey}}:</label><br>
-        <textarea name="pubkey" id="pubkey" class="input" rows="2" cols="64" spellcheck="false" autocomplete="off">{{pubkey}}</textarea>
+        <textarea name="pubkey" id="pubkey" class="input" rows="2" cols="24" spellcheck="false" autocomplete="off">{{pubkey}}</textarea>
     </p>
     {{#pubkey_bad}}<p class="warning">{{pubkey_bad_msg}}</p>{{/pubkey_bad}}
     <p><small>{{hint_keygen}}</small></p>
@@ -30,7 +30,7 @@
     <tr>
         <td>{{id}}</td>
         <td>{{created_at}}</td>
-        <td><pre class="tipline_sealed">{{sealed}}</pre></td>
+        <td><a href="{{download_url}}">{{btn_download}}</a></td>
         <td>
             <form method="POST">
                 <input type="hidden" name="prg_id" value="{{prg_id}}">

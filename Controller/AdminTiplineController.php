@@ -64,12 +64,17 @@ final class AdminTiplineController extends AbstractController
             return $this->ok();
         }
 
-        $selfUrl  = $this->urlGen->toPage($this->page->resolvedUrlId($this->t));
+        $pageId = $this->page->resolvedUrlId($this->t);
+        $selfUrl = $this->urlGen->toPage($pageId);
         $prgToken = $this->request->query()->get($this->prg->tokenQueryKey());
         if (is_string($prgToken) && $prgToken !== '') {
             $this->processPost($this->prg->pull($prgToken) ?? []);
             Response::redirect($selfUrl)->send()->drainTo($this->collector);
             exit;
+        }
+
+        if ($this->request->query()->has('export_tip')) {
+            $this->downloadTip($this->request->query()->get('export_tip'));
         }
 
         $pubkey = trim($this->cfg('tipline_pubkey'));
@@ -79,7 +84,7 @@ final class AdminTiplineController extends AbstractController
             $tips[] = [
                 'id'         => (string) $r['id'],
                 'created_at' => $r['created_at'],
-                'sealed'     => $r['sealed'],
+                'download_url' => $this->urlGen->toPage($pageId, ['export_tip' => $r['id']]),
             ];
         }
 
@@ -89,6 +94,7 @@ final class AdminTiplineController extends AbstractController
         $this->ctx->set('hint_keygen',    $this->t->t('admin.tipline.hint_keygen'));
         $this->ctx->set('hint_decrypt',   $this->t->t('admin.tipline.hint_decrypt'));
         $this->ctx->set('btn_save',       $this->t->t('admin.tipline.save'));
+        $this->ctx->set('btn_download',   $this->t->t('admin.tipline.download'));
         $this->ctx->set('btn_delete',     $this->t->t('admin.tipline.delete'));
         $this->ctx->set('btn_purge',      $this->t->t('admin.tipline.purge'));
         $this->ctx->set('queue_heading',  $this->t->t('admin.tipline.queue'));
@@ -106,6 +112,22 @@ final class AdminTiplineController extends AbstractController
         $this->ctx->set('csrf_token',     $this->csrf->generate(self::FORM));
 
         return $this->ok();
+    }
+
+    private function downloadTip(mixed $value): never
+    {
+        $id = filter_var($value, FILTER_VALIDATE_INT, ['options' => ['min_range' => 1]]);
+        $sealed = $id === false ? null : $this->repo->sealedById($id);
+        if ($sealed === null) {
+            $response = Response::text($this->t->t('admin.tipline.missing'), 404);
+        } else {
+            $response = Response::text($sealed . "\n");
+            $response->headers()->set('Content-Disposition', 'attachment; filename="tip-' . $id . '.b64"');
+        }
+        $response->headers()->set('Cache-Control', 'private, no-store');
+        $response->headers()->set('X-Content-Type-Options', 'nosniff');
+        $response->send()->drainTo($this->collector);
+        exit;
     }
 
     /** @param array<string,mixed> $posted */

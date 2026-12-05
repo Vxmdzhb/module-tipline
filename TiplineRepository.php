@@ -59,6 +59,14 @@ final class TiplineRepository
         }
     }
 
+    public function sealedById(int $id): ?string
+    {
+        $stmt = $this->pdo->prepare('SELECT sealed FROM tipline WHERE id = :id');
+        $stmt->execute([':id' => $id]);
+        $sealed = $stmt->fetchColumn();
+        return is_string($sealed) ? $sealed : null;
+    }
+
     /** Delete one tip by id. */
     public function delete(int $id): bool
     {
